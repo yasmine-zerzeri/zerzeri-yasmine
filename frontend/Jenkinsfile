@@ -11,7 +11,7 @@ pipeline {
         stage('Install Frontend') {
             steps {
                 dir('frontend') {
-                    sh 'npm install'
+                    sh 'npm ci --ignore-scripts'
                 }
             }
         }

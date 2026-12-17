@@ -34,7 +34,7 @@ pipeline {
         stage('Build Frontend') {
             steps {
                 dir('frontend') {
-                    sh 'npm install'
+                    sh 'npm ci --ignore-scripts'
                     sh 'npm run build'
                 }
             }
