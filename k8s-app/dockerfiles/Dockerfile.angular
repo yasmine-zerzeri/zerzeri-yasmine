@@ -1,0 +1,13 @@
+FROM node:24-alpine
+WORKDIR /app
+ENV NG_CLI_ANALYTICS=false
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
+COPY angular.json tsconfig.json tsconfig.app.json ./
+COPY public ./public
+COPY src ./src
+# Adresse de l'API vue par le navigateur (NodePort du backend)
+ARG API_URL=http://localhost:30081
+RUN sed -i "s|http://localhost:8080|${API_URL}|g" src/app/services/*.ts
+EXPOSE 4200
+CMD ["npx", "ng", "serve", "--host", "0.0.0.0", "--port", "4200", "--allowed-hosts", "all"]
